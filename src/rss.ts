@@ -1,5 +1,5 @@
+import { extract } from '@extractus/feed-extractor'
 import logger from 'consola'
-import Parser from 'rss-parser'
 import type { Friend } from './schema'
 
 export interface Article {
@@ -14,31 +14,29 @@ const USER_AGENT =
   'Mozilla/5.0 (compatible; MaxChangFriendsBot/1.0; +https://friends.maxchang.me/)'
 const CURRENT_YEAR = new Date().getFullYear()
 
-const parser = new Parser({
-  headers: {
-    'User-Agent': USER_AGENT,
-  },
-})
+const fetchFeed = (url: string) =>
+  fetch(url, {
+    headers: {
+      'User-Agent': USER_AGENT,
+      Accept: 'application/rss+xml',
+    },
+    signal: AbortSignal.timeout(60_000),
+  })
 
 export const processFriendRSS = async (friend: Friend, maxArticles = 10) => {
   if (!friend.rss) return []
   try {
-    const feed = await parser.parseURL(friend.rss)
+    const feed = await extract(friend.rss, { descriptionMaxLen: 0 }, fetchFeed)
 
-    const articles: Article[] = feed.items
-      .map((item) => {
-        const dateStr = item.isoDate || item.pubDate
+    const articles: Article[] = (feed.entries ?? [])
+      .map((entry) => {
+        const dateStr = entry.published
         return {
-          title: item.title?.trim() || 'Untitled',
-          link: item.link?.trim() || '',
+          title: entry.title?.trim() || 'Untitled',
+          link: entry.link?.trim() || '',
           // Fallback to Epoch 0 instead of new Date() to prevent undated articles from appearing at the top
           pubDate: dateStr ? new Date(dateStr) : new Date(0),
-          description:
-            typeof item.contentSnippet === 'string'
-              ? item.contentSnippet
-              : typeof item.description === 'string'
-                ? item.description
-                : '',
+          description: entry.description || '',
           source: friend.name,
         }
       })
@@ -52,7 +50,7 @@ export const processFriendRSS = async (friend: Friend, maxArticles = 10) => {
     return articles
   } catch (error) {
     logger.warn(
-      `[RSS Error] Failed to fetch ${friend.name} (${friend.rss}): ${error instanceof Error ? error.message : 'Unknown error'}`,
+      `[RSS Error] Failed to fetch ${friend.name} (${friend.rss}): ${Error.isError(error) ? error.message : String(error)}`,
     )
     return []
   }
