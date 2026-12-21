@@ -1,15 +1,15 @@
-name: "Max Chang And Friends"
+name: 'Max Chang And Friends'
 
 on:
   push:
     branches:
       - main
     paths:
-      - "src/**"
-      - "public/**"
+      - 'src/**'
+      - 'public/**'
   workflow_dispatch:
   schedule:
-    - cron: "0 0 * * *"  # Runs at 00:00 every day
+    - cron: '0 0 * * *' # Runs at 00:00 every day
 
 permissions:
   contents: write

@@ -10,7 +10,8 @@ export interface Article {
   source: string
 }
 
-const USER_AGENT = 'Mozilla/5.0 (compatible; MaxChangFriendsBot/1.0; +https://friends.maxchang.me/)'
+const USER_AGENT =
+  'Mozilla/5.0 (compatible; MaxChangFriendsBot/1.0; +https://friends.maxchang.me/)'
 const CURRENT_YEAR = new Date().getFullYear()
 
 const parser = new Parser({
@@ -36,14 +37,17 @@ export const processFriendRSS = async (friend: Friend, maxArticles = 10) => {
           source: friend.name,
         }
       })
-      .filter((item) => item.link && item.title && item.pubDate.getFullYear() <= CURRENT_YEAR)
+      .filter(
+        (item) =>
+          item.link && item.title && item.pubDate.getFullYear() <= CURRENT_YEAR,
+      )
       .sort((a, b) => b.pubDate.getTime() - a.pubDate.getTime())
       .slice(0, maxArticles)
 
     return articles
   } catch (error) {
     logger.warn(
-      `[RSS Error] Failed to fetch ${friend.name} (${friend.rss}): ${error instanceof Error ? error.message : 'Unknown error'}`
+      `[RSS Error] Failed to fetch ${friend.name} (${friend.rss}): ${error instanceof Error ? error.message : 'Unknown error'}`,
     )
     return []
   }

@@ -18,12 +18,12 @@ const processAllFriends = async (friends: Friend[]) => {
         format: 'Processing friends |{bar}| {value}/{total}',
         hideCursor: true,
       },
-      cliProgress.Presets.shades_classic
+      cliProgress.Presets.shades_classic,
     ),
     {
       total: friends.length,
       startOnInit: true,
-    }
+    },
   )
 
   const processFriendTask = async (friend: Friend) =>
@@ -38,9 +38,15 @@ const processAllFriends = async (friends: Friend[]) => {
       const avatarOutputPath = path.join(config.imgDir, avatar.filename)
 
       return {
-        friend: { ...friend, avatar: new URL(avatarOutputPath, config.urlPrefix).toString() },
+        friend: {
+          ...friend,
+          avatar: new URL(avatarOutputPath, config.urlPrefix).toString(),
+        },
         articles,
-        avatar: { optimizedImage: avatar.optimizedImage, urlPath: avatarOutputPath },
+        avatar: {
+          optimizedImage: avatar.optimizedImage,
+          urlPath: avatarOutputPath,
+        },
       }
     })
 
@@ -52,7 +58,9 @@ const processAllFriends = async (friends: Friend[]) => {
 }
 
 const main = async () => {
-  using _ = useTimer((duration) => logger.info(`Build time: ${(duration / 1000).toFixed(2)} s`))
+  using _ = useTimer((duration) =>
+    logger.info(`Build time: ${(duration / 1000).toFixed(2)} s`),
+  )
 
   const { data: rawFriends } = validate(linksData)
   logger.info(`Found ${rawFriends.length} friends to process`)
@@ -75,10 +83,19 @@ const main = async () => {
 
   // write all outputs
   await Promise.all([
-    Bun.write(path.join(config.outputDir, 'links.json'), JSON.stringify(friends)),
-    Bun.write(path.join(config.outputDir, 'articles.json'), JSON.stringify(articles)),
+    Bun.write(
+      path.join(config.outputDir, 'links.json'),
+      JSON.stringify(friends),
+    ),
+    Bun.write(
+      path.join(config.outputDir, 'articles.json'),
+      JSON.stringify(articles),
+    ),
     ...processed.map(({ avatar }) =>
-      Bun.write(path.join(config.outputDir, avatar.urlPath), avatar.optimizedImage)
+      Bun.write(
+        path.join(config.outputDir, avatar.urlPath),
+        avatar.optimizedImage,
+      ),
     ),
     Bun.$`cp -r ${config.publicDir}/* ${config.outputDir}`,
   ])

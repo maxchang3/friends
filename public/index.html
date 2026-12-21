@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -9,24 +9,28 @@
       @font-face {
         font-family: Emoji;
         src:
-          local("Apple Color Emoji"),
-          local("Segoe UI Emoji"),
-          local("Segoe UI Symbol"),
-          local("Noto Color Emoji");
+          local('Apple Color Emoji'), local('Segoe UI Emoji'),
+          local('Segoe UI Symbol'), local('Noto Color Emoji');
         unicode-range: U+1F000-1F644, U+203C-3299;
       }
 
       .serif-text {
         font-family:
-          Palatino, Optima, Georgia, "Songti SC", "Songti TC",
-          "Source Han Serif SC", "Source Han Serif", "STSong", "NSimSun",
-          "SimSun", serif;
+          Palatino, Optima, Georgia, 'Songti SC', 'Songti TC',
+          'Source Han Serif SC', 'Source Han Serif', 'STSong', 'NSimSun',
+          'SimSun', serif;
       }
 
       :root {
         font-family:
-          system-ui, -apple-system, "Segoe UI", "Roboto", Emoji, Helvetica,
-          Arial, sans-serif;
+          system-ui,
+          -apple-system,
+          'Segoe UI',
+          'Roboto',
+          Emoji,
+          Helvetica,
+          Arial,
+          sans-serif;
         --bg-color: #f0f0f0;
         --text-color: #000;
         --card-bg: #fff;
@@ -47,7 +51,8 @@
         }
       }
 
-      html, body {
+      html,
+      body {
         margin: 0;
         padding: 0;
       }
@@ -87,7 +92,9 @@
         border-radius: 1rem;
         background-color: var(--card-bg);
         box-shadow: 0 4px 10px var(--shadow-light);
-        transition: box-shadow 0.3s ease, transform 0.3s ease;
+        transition:
+          box-shadow 0.3s ease,
+          transform 0.3s ease;
         animation: friendEnter 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275)
           forwards;
         will-change: transform, opacity;
@@ -141,7 +148,7 @@
       }
 
       #friendCard .avatar:not([src]),
-      #friendCard .avatar[src=""] {
+      #friendCard .avatar[src=''] {
         animation: loading 1.5s infinite linear;
       }
 
@@ -200,7 +207,9 @@
         bottom: 5rem;
         width: 15em;
         transform: translate3d(-50%, 0, 0);
-        animation: fadeIn 1s ease-in forwards, float 3s infinite;
+        animation:
+          fadeIn 1s ease-in forwards,
+          float 3s infinite;
         will-change: transform, opacity;
         backface-visibility: hidden;
       }
@@ -312,9 +321,7 @@
         </div>
       </a>
     </main>
-    <footer>
-      Press <kbd>Space</kbd> or <kbd>Enter</kbd> to Jump
-    </footer>
+    <footer>Press <kbd>Space</kbd> or <kbd>Enter</kbd> to Jump</footer>
     <script type="module">
       // @ts-check
       /**
@@ -360,33 +367,35 @@
       /**
        * @param {number} ms
        */
-      const delay = (ms) =>
-        new Promise((resolve) => setTimeout(resolve, ms))
+      const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
       /**
        * @template T extends (...args: any[]) => void
        * @returns {(...args: Parameters<T>) => void}
        */
-      const transition = (func) => (...args) => {
-        if (document.startViewTransition) {
-          document.startViewTransition(() => func(...args))
-        } else {
-          func(...args)
+      const transition =
+        (func) =>
+        (...args) => {
+          if (document.startViewTransition) {
+            document.startViewTransition(() => func(...args))
+          } else {
+            func(...args)
+          }
         }
-      }
 
-      const $query = /** @type {typeof document.querySelector} */
+      const $query =
+        /** @type {typeof document.querySelector} */
         (document.querySelector.bind(document))
 
       const getElements = () => {
-        const logo = $query("#logo")
-        const friendCard = $query("#friendCard")
-        const friendLink = $query("#friendLink")
-        const friendAvatar = $query("#friendAvatar")
-        const friendName = $query("#friendName")
-        const friendDescription = $query("#friendDescription")
-        const refreshBtn = $query("#refreshBtn")
-        const footer = $query("footer")
+        const logo = $query('#logo')
+        const friendCard = $query('#friendCard')
+        const friendLink = $query('#friendLink')
+        const friendAvatar = $query('#friendAvatar')
+        const friendName = $query('#friendName')
+        const friendDescription = $query('#friendDescription')
+        const refreshBtn = $query('#refreshBtn')
+        const footer = $query('footer')
         if (
           [
             logo,
@@ -407,8 +416,9 @@
           friendLink: /** @type {HTMLAnchorElement} */ (friendLink),
           friendAvatar: /** @type {HTMLImageElement} */ (friendAvatar),
           friendName: /** @type {HTMLHeadingElement} */ (friendName),
-          friendDescription:
-            /** @type {HTMLParagraphElement} */ (friendDescription),
+          friendDescription: /** @type {HTMLParagraphElement} */ (
+            friendDescription
+          ),
           refreshBtn: /** @type {HTMLDivElement} */ (refreshBtn),
           footer: /** @type {HTMLElement} */ (footer),
         }
@@ -416,7 +426,7 @@
 
       const UI = getElements()
 
-      fetch("https://friends.maxchang.me/links.json")
+      fetch('https://friends.maxchang.me/links.json')
         .then((res) => res.json())
         .then((data) => {
           setState({
@@ -427,7 +437,7 @@
           effect()
         })
         .catch((error) => {
-          console.error("Error fetching friend data:", error)
+          console.error('Error fetching friend data:', error)
         })
 
       /**
@@ -455,7 +465,7 @@
         const { friends, loaded } = state
 
         if (friends !== null && state.currentIndex !== null) {
-          UI.friendAvatar.src = ""
+          UI.friendAvatar.src = ''
           const friend = friends[state.currentIndex]
           UI.friendName.textContent = friend.name
           UI.friendAvatar.src = friend.avatar
@@ -464,35 +474,33 @@
         }
 
         const isLoading = loaded !== (DATA_FETCHED | ANIMATION_ENDED)
-        UI.friendName.classList.toggle("loading", isLoading)
-        UI.friendDescription.classList.toggle("loading", isLoading)
+        UI.friendName.classList.toggle('loading', isLoading)
+        UI.friendDescription.classList.toggle('loading', isLoading)
         UI.friendCard.style.display =
-          (loaded & ANIMATION_ENDED) === ANIMATION_ENDED
-            ? "block"
-            : "none"
+          (loaded & ANIMATION_ENDED) === ANIMATION_ENDED ? 'block' : 'none'
       })
 
-      UI.logo.addEventListener("animationend", async () => {
+      UI.logo.addEventListener('animationend', async () => {
         await delay(1000)
-        UI.logo.style.animation = "logoExit 0.5s ease-out forwards"
+        UI.logo.style.animation = 'logoExit 0.5s ease-out forwards'
         await delay(300)
-        UI.logo.style.display = "none"
-        UI.footer.style.display = "block"
+        UI.logo.style.display = 'none'
+        UI.footer.style.display = 'block'
         setState({ loaded: state.loaded | ANIMATION_ENDED })
         effect()
       })
 
-      UI.refreshBtn.addEventListener("click", async () => {
+      UI.refreshBtn.addEventListener('click', async () => {
         if (state.friends === null) return
         setState({ currentIndex: randomFriendIndex() })
         effect()
-        UI.refreshBtn.style.transform = "rotate(360deg)"
+        UI.refreshBtn.style.transform = 'rotate(360deg)'
         await delay(300)
-        UI.refreshBtn.style.transform = "rotate(0deg)"
+        UI.refreshBtn.style.transform = 'rotate(0deg)'
       })
 
-      document.addEventListener("keydown", async (event) => {
-        if (event.key === " " || event.key === "Enter") {
+      document.addEventListener('keydown', async (event) => {
+        if (event.key === ' ' || event.key === 'Enter') {
           event.preventDefault()
           if (state.friends === null || state.currentIndex === null) {
             return
@@ -501,9 +509,13 @@
         }
       })
 
-      document.addEventListener("touchmove", (event) => {
-        event.preventDefault()
-      }, { passive: false })
+      document.addEventListener(
+        'touchmove',
+        (event) => {
+          event.preventDefault()
+        },
+        { passive: false },
+      )
     </script>
   </body>
 </html>

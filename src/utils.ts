@@ -23,9 +23,15 @@ type Bar = {
 /**
  * Use a progress bar with automatic start/stop and task wrapping
  */
-function useProgressBar(bar: GenericBar, options: { total: number; startOnInit: true }): Bar
+function useProgressBar(
+  bar: GenericBar,
+  options: { total: number; startOnInit: true },
+): Bar
 function useProgressBar(bar: GenericBar, options?: { startOnInit: false }): Bar
-function useProgressBar(bar: GenericBar, options: { total?: number; startOnInit?: boolean } = {}) {
+function useProgressBar(
+  bar: GenericBar,
+  options: { total?: number; startOnInit?: boolean } = {},
+) {
   const { total, startOnInit = false } = options
   if (startOnInit) bar.start(total!, 0)
   return {

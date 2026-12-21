@@ -14,7 +14,9 @@ export const validateFriendLink = async (friend: Friend) => {
   try {
     const res = await fetch(friend.link, { method: 'HEAD' })
     if (!res.ok) {
-      throw new Error(`${friend.name}: Link inaccessible (${res.status} ${res.statusText})`)
+      throw new Error(
+        `${friend.name}: Link inaccessible (${res.status} ${res.statusText})`,
+      )
     }
   } catch (error) {
     throw new Error(`${friend.name}: Link check failed - ${error}`)
@@ -28,12 +30,15 @@ export const processFriendAvatar = async (friend: Friend) => {
   const avatarResponse = await fetch(friend.avatar)
   if (!avatarResponse.ok) {
     throw new Error(
-      `${friend.name}: Failed to fetch avatar (${avatarResponse.status} ${avatarResponse.statusText})`
+      `${friend.name}: Failed to fetch avatar (${avatarResponse.status} ${avatarResponse.statusText})`,
     )
   }
 
   const avatarBuffer = Buffer.from(await avatarResponse.arrayBuffer())
-  const ext = path.extname(new URL(friend.avatar).pathname).slice(1).toLowerCase()
+  const ext = path
+    .extname(new URL(friend.avatar).pathname)
+    .slice(1)
+    .toLowerCase()
   const isExcluded = excludeFormats.includes(ext)
 
   const optimizedImage = isExcluded

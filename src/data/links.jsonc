@@ -4,7 +4,7 @@
     "link": "https://coderxi.com",
     "avatar": "https://coderxi.com/avatar.png",
     "descr": "盛年不重来，一日难再晨。及时当勉励，岁月不待人。",
-    "rss": "https://coderxi.com/rss.xml"
+    "rss": "https://coderxi.com/rss.xml",
   },
   // Could not access the site
   // {
@@ -25,7 +25,7 @@
     "name": "Shuai's Hut",
     "link": "https://shuaiyuu.github.io",
     "avatar": "https://s2.loli.net/2024/11/06/EDfF4GSbNVjKw12.png",
-    "descr": "推开门窗，让阳光雨露洒遍每个角落。"
+    "descr": "推开门窗，让阳光雨露洒遍每个角落。",
   },
   // Could not access the site
   // {
@@ -39,20 +39,20 @@
     "link": "https://jrhim.com",
     "avatar": "https://avatars.githubusercontent.com/u/64763790",
     "descr": "石头和郁金香长在他头颅",
-    "rss": "https://jrhim.com/rss.xml"
+    "rss": "https://jrhim.com/rss.xml",
   },
   {
     "name": "Nick's Blog",
     "link": "https://nickchen.top",
     "avatar": "https://nickchen.top/_astro/avatar.CHzblvB9.jpg",
     "descr": "越平静，越汹涌",
-    "rss": "https://nickchen.top/rss.xml"
+    "rss": "https://nickchen.top/rss.xml",
   },
   {
     "name": "INCORRUPTIBLE",
     "link": "https://www.aspchang.com",
     "avatar": "https://img.aspchang.com/file/1770816588654_avatar.png",
     "descr": "一滩败草 一袖寒风",
-    "rss": "https://www.aspchang.com/rss.xml"
-  }
+    "rss": "https://www.aspchang.com/rss.xml",
+  },
 ]

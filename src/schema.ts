@@ -7,7 +7,7 @@ export const friendSchema = z.array(
     rss: z.url().optional(),
     avatar: z.url(),
     descr: z.string(),
-  })
+  }),
 )
 
 export type Friend = z.infer<typeof friendSchema>[number]

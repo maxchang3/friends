@@ -4,9 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "bun run biome check .",
+    "check": "bun fmt --check",
     "dev": "bun run --watch src/main.ts",
-    "format": "bun run biome format --write .",
+    "format": "bun fmt",
     "start": "bun run src/main.ts",
     "preview": "bun ./dist/index.html"
   },
@@ -20,8 +20,6 @@
     "zod-validation-error": "^5.0.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.3.14",
-    "@maxchang/biome-config": "^0.1.7",
     "@types/bun": "latest",
     "@types/cli-progress": "^3.11.6",
     "bun-git-hooks": "^0.3.1"
