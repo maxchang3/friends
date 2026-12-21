@@ -4,9 +4,11 @@ import sharp from 'sharp'
 import config from './data/config.jsonc' with { type: 'jsonc' }
 import type { Friend } from './schema'
 
+const { ignoredDomains } = config as { ignoredDomains?: string[] }
+
 export const validateFriendLink = async (friend: Friend) => {
   const hostname = new URL(friend.link).hostname
-  const isIgnored = config.ignoredDomains?.includes(hostname)
+  const isIgnored = ignoredDomains?.includes(hostname)
   if (isIgnored) {
     logger.info(`${friend.name} Skipping link check (domain ignored)`)
     return
@@ -19,7 +21,9 @@ export const validateFriendLink = async (friend: Friend) => {
       )
     }
   } catch (error) {
-    throw new Error(`${friend.name}: Link check failed - ${error}`)
+    throw new Error(`${friend.name}: Link check failed - ${String(error)}`, {
+      cause: error,
+    })
   }
 }
 

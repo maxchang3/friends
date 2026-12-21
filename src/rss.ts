@@ -33,7 +33,12 @@ export const processFriendRSS = async (friend: Friend, maxArticles = 10) => {
           link: item.link?.trim() || '',
           // Fallback to Epoch 0 instead of new Date() to prevent undated articles from appearing at the top
           pubDate: dateStr ? new Date(dateStr) : new Date(0),
-          description: item.contentSnippet || item.description || '',
+          description:
+            typeof item.contentSnippet === 'string'
+              ? item.contentSnippet
+              : typeof item.description === 'string'
+                ? item.description
+                : '',
           source: friend.name,
         }
       })

@@ -4,24 +4,24 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "bun fmt --check",
+    "check": "bun fmt --check && bun lint --type-aware --type-check --max-warnings=0",
     "dev": "bun run --watch src/main.ts",
     "format": "bun fmt",
+    "postinstall": "git config core.hooksPath .githooks",
     "start": "bun run src/main.ts",
     "preview": "bun ./dist/index.html"
   },
   "dependencies": {
     "cli-progress": "^3.12.0",
     "consola": "^3.4.2",
-    "p-limit": "^7.3.0",
+    "p-limit": "^7.3.3",
     "rss-parser": "^3.13.0",
-    "sharp": "^0.34.5",
-    "zod": "^4.3.6",
-    "zod-validation-error": "^5.0.0"
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7",
+    "zod-validation-error": "^5.0.1"
   },
   "devDependencies": {
-    "@types/bun": "latest",
-    "@types/cli-progress": "^3.11.6",
-    "bun-git-hooks": "^0.3.1"
+    "@types/bun": "^1.5.0",
+    "@types/cli-progress": "^3.11.6"
   }
 }
